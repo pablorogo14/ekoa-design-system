@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | Iconos | `Icon` | Icono de línea al estilo SF Symbols, cuadrícula de 24 pt, siempre en `currentColor`. | `name` (`compass`, `search`, `pin`, `person`, `chevronLeft`, `chevronRight`, `more`, `up`, `trash`, `pencil`), `size`, `filled`, `title` |
 | Acciones | `Button` | Acción que se lanza con un toque; la etiqueta dice qué pasa al pulsarla. | `variant` (`primary`, `secondary`, `destructive`, `text`), `size` (`md`, `sm`), `block`, `loading`, `icon` |
-| Acciones | `Chip` | Píldora para elegir una preferencia o filtrar una lista. | `selected`, `tone` (`default`, `tinted`) |
+| Acciones | `Chip` | Píldora para elegir una preferencia o filtrar una lista. Área pulsable de 44 pt (38 pt de alto visible). | `selected`, `tone` (`default`, `tinted`) |
 | Estado | `Badge` | Etiqueta de una o dos palabras con la categoría de un lugar. | `tone` (`nature`, `food`, `community`, `neutral`) |
 | Formularios | `SegmentedControl` | Selector de 32 pt para 2 a 4 vistas del mismo contenido. | `options`, `value` / `defaultValue`, `onChange` |
 | Formularios | `Switch` | Interruptor de 51 × 31 pt que aplica el cambio al momento. | `checked` / `defaultChecked`, `onChange`, `disabled`, `aria-label` |

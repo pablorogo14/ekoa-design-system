@@ -366,6 +366,13 @@
   "space": {
     "$type": "dimension",
     "$description": "Cuadrícula de 4 pt de iOS; el nombre es el valor en px (1 pt = 1 px a @1x).",
+    "2": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Holgura fina interna: relleno vertical de un badge y holgura del segmento dentro de su pista. No se usa para separar elementos entre sí."
+    },
     "4": {
       "$value": {
         "value": 4,
@@ -578,6 +585,37 @@
         }
       },
       "$description": "Segmento seleccionado de un segmented control."
+    },
+    "knob": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.25,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 3,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Perilla del switch: algo más marcada que segment porque se apoya sobre la pista, de color distinto en cada estado."
     }
   },
   "layout": {

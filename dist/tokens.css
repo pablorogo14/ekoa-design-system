@@ -139,6 +139,7 @@
   --shadow-sheet: 0 -10px 26px rgba(0,0,0,0.14); /* Hoja inferior arrastrable del mapa. */
   --shadow-float: 0 2px 10px rgba(0,0,0,0.1); /* Controles flotantes sobre el mapa. */
   --shadow-segment: 0 1px 3px rgba(0,0,0,0.14); /* Segmento seleccionado de un segmented control. */
+  --shadow-knob: 0 1px 3px rgba(0,0,0,0.25); /* Perilla del switch: algo más marcada que segment porque se apoya sobre la pista, de color distinto en cada estado. */
 }
 [data-theme="dark"] {
   --color-surface-base: var(--palette-neutral-950);
@@ -194,6 +195,7 @@
   --map-water: var(--color-map-water);
 }
 :root {
+  --space-2: 2px; /* Holgura fina interna: relleno vertical de un badge y holgura del segmento dentro de su pista. No se usa para separar elementos entre sí. */
   --space-4: 4px; /* Separación mínima: entre título y subtítulo de una fila, y entre icono y etiqueta de una tab. */
   --space-8: 8px; /* Separación entre chips, entre icono y etiqueta dentro de un botón, y mínima entre dos elementos pulsables. */
   --space-12: 12px; /* Separación entre icono y texto en una fila y entre elementos apilados de un formulario. */

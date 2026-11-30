@@ -8,3 +8,6 @@
 .h { color: var(--no-existe); }
 /* lint-allow: */
 .i { padding: 3px; }
+.j { font-size: 15px; }
+.k { font: 600 17px/22px sans-serif; }
+.l { letter-spacing: .06em; }

@@ -65,6 +65,8 @@ for (const [k, t] of entries(core.text)) {
   const v = t.$value, fam = v.fontFamily.slice(1, -1).split(".").pop();
   const lh = Math.round(v.fontSize.value * v.lineHeight);
   out(`  --text-${k}: ${v.fontWeight} ${dim(v.fontSize)}/${lh}px var(--font-${fam});${comment(t)}`);
+  const em = t.$extensions?.["com.ekoa"]?.letterSpacingEm;
+  if (em) out(`  --text-${k}-tracking: ${em}em; /* Espaciado de letras de ${k}; va aparte porque el atajo font no lo incluye. */`);
 }
 out("}");
 

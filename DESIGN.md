@@ -19,6 +19,7 @@ Si las incumples, el build falla; no hay avisos.
 
 - **Ningún color literal** en `components/` (`#hex`, `rgb()`, `white`…): usa `var(--color-…)` o el alias del token.
 - **Ningún px literal** en `padding`, `margin`, `gap` ni `border-radius`: usa `var(--space-N)` o `var(--radius-…)`.
+- **Ningún tamaño, altura de línea, peso ni espaciado de letras literal**: usa `font: var(--text-<estilo>)` y, si el estilo lo tiene, `letter-spacing: var(--text-<estilo>-tracking)`.
 - **Ningún `var(--x)` inventado**: toda variable debe existir en `dist/tokens.css`.
 - **Los colores semánticos apuntan a la paleta** (`{palette.familia.paso}`); solo los translúcidos llevan valor propio.
 - **Tokens válidos** (DTCG 2025.10) y temas claro y oscuro con las mismas claves.

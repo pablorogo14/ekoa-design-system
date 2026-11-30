@@ -2,3 +2,5 @@
 /* lint-allow: medida de iOS fuera de la escala */
 .b { padding: 3px; }
 .c { margin: 0; border: 1px solid var(--hairline); --local: 1; color: var(--local); }
+.d { font: var(--text-body); letter-spacing: var(--text-badge-tracking); }
+.e { font: inherit; font-family: var(--font-sans); }

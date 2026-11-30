@@ -225,20 +225,28 @@
   --font-display: "Archivo", -apple-system, "SF Pro Display", system-ui, sans-serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, sans-serif;
   --text-display: 800 40px/44px var(--font-display); /* Texto muy grande: cifras destacadas, portadas y pantallas de bienvenida. Nunca en cuerpo de texto. */
+  --text-display-tracking: -0.02em; /* Espaciado de letras de display; va aparte porque el atajo font no lo incluye. */
   --text-large-title: 800 34px/41px var(--font-display); /* Equivale a Large Title de iOS: título grande de cada pantalla principal, bajo la barra de navegación. Una vez por pantalla. */
+  --text-large-title-tracking: -0.02em; /* Espaciado de letras de large-title; va aparte porque el atajo font no lo incluye. */
   --text-title-1: 700 28px/34px var(--font-display); /* Equivale a Title 1: título de pantalla de detalle o de resumen. */
+  --text-title-1-tracking: -0.015em; /* Espaciado de letras de title-1; va aparte porque el atajo font no lo incluye. */
   --text-title-2: 700 22px/28px var(--font-display); /* Equivale a Title 2: título de sección destacada. */
+  --text-title-2-tracking: -0.01em; /* Espaciado de letras de title-2; va aparte porque el atajo font no lo incluye. */
   --text-title-3: 700 20px/25px var(--font-display); /* Equivale a Title 3: título de hoja modal y de bloque. */
+  --text-title-3-tracking: -0.005em; /* Espaciado de letras de title-3; va aparte porque el atajo font no lo incluye. */
   --text-headline: 600 17px/22px var(--font-sans); /* Equivale a Headline: título de fila de lista, de tarjeta y etiqueta de botones grandes. */
   --text-body: 400 17px/22px var(--font-sans); /* Equivale a Body: texto corrido, descripciones, burbujas de chat y texto de campos. */
   --text-callout: 400 16px/21px var(--font-sans); /* Equivale a Callout: texto de apoyo algo más pequeño que body. */
   --text-subheadline: 400 15px/20px var(--font-sans); /* Equivale a Subheadline: subtítulos de fila, chips y metadatos principales, en ink-soft. */
   --text-subheadline-strong: 600 15px/20px var(--font-sans); /* Subheadline en semibold: etiqueta de botones pequeños y de chips seleccionados. */
   --text-footnote: 400 13px/18px var(--font-sans); /* Equivale a Footnote: metadatos, mensajes de ayuda y de error de un campo. Es el mínimo para texto de lectura. */
+  --text-footnote-strong: 600 13px/18px var(--font-sans); /* Footnote en semibold: etiqueta del segmented control. Mismo tamaño que footnote; no es para texto corrido. */
   --text-caption-1: 400 12px/16px var(--font-sans); /* Equivale a Caption 1: pies de gráfico y notas secundarias. */
   --text-caption-2: 600 11px/13px var(--font-sans); /* Equivale a Caption 2: etiqueta de tab bar. No se usa para texto de lectura. */
   --text-eyebrow: 700 12px/16px var(--font-sans); /* Rótulo de grupo o de campo, en ink-soft. Se escribe en mayúsculas con text-transform: uppercase. */
+  --text-eyebrow-tracking: 0.06em; /* Espaciado de letras de eyebrow; va aparte porque el atajo font no lo incluye. */
   --text-badge: 700 11px/14px var(--font-sans); /* Etiqueta de categoría dentro de una píldora. */
+  --text-badge-tracking: 0.01em; /* Espaciado de letras de badge; va aparte porque el atajo font no lo incluye. */
 }
 .display {
   font-family: var(--font-display);
@@ -315,6 +323,13 @@
   font-size: 13px;
   line-height: 18px;
   font-weight: 400;
+  letter-spacing: 0;
+}
+.footnote-strong {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
   letter-spacing: 0;
 }
 .caption-1 {

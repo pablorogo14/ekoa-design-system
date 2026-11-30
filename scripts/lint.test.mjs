@@ -13,6 +13,7 @@ if (bad.status !== 1) fail(`lint-bad.css debería fallar (código ${bad.status})
 const expected = [
   ["1", "color"], ["2", "color"], ["3", "color"], ["4", "spacing"], ["5", "spacing"],
   ["6", "spacing"], ["7", "radius"], ["8", "token"], ["9", "lint-allow sin motivo"],
+  ["11", "typography"], ["12", "typography"], ["13", "typography"],
 ];
 for (const [line, what] of expected) {
   const re = new RegExp(`lint-bad\\.css:${line}\\b.*${what}|lint-bad\\.css:${line} — ${what}`);

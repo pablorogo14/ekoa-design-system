@@ -273,6 +273,28 @@
         }
       }
     },
+    "footnote-strong": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.384615
+      },
+      "$description": "Footnote en semibold: etiqueta del segmented control. Mismo tamaño que footnote; no es para texto corrido.",
+      "$extensions": {
+        "com.ekoa": {
+          "lineHeightPx": 18,
+          "letterSpacingEm": 0
+        }
+      }
+    },
     "caption-1": {
       "$value": {
         "fontFamily": "{font.family.sans}",

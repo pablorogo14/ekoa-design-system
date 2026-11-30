@@ -6,6 +6,8 @@
 //   color     colores literales (#hex, rgb(), hsl()… o nombres como white/red) → usa un token de color
 //   spacing   px literales en padding / margin / gap → usa var(--space-N)
 //   radius    px literales en border-radius → usa var(--radius-*)
+//   typography font-size, line-height, font-weight, font-family o letter-spacing literales → usa un estilo de texto:
+//             `font: var(--text-<estilo>)` y, si tiene, `letter-spacing: var(--text-<estilo>-tracking)`
 //   token     var(--x) que no existe en dist/tokens.css (ni se declara en el mismo archivo)
 //
 // Fuera de alcance a propósito: tokens/ y dist/ (ahí viven los valores), site/ y previews/
@@ -42,6 +44,7 @@ const HEX = /#[0-9a-f]{3,8}\b/i;
 const PX = /(-?\d*\.?\d+)px\b/g;
 const SPACING = /(?:^|[;{\s])((?:padding|margin)(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?|gap|row-gap|column-gap)\s*:\s*([^;}]+)/gi;
 const RADIUS = /(?:^|[;{\s])(border(?:-(?:top|bottom|start|end)-(?:left|right|start|end))?-radius)\s*:\s*([^;}]+)/gi;
+const TYPO = /(?:^|[;{\s])(font-size|line-height|font-weight|font-family|letter-spacing|font)\s*:\s*([^;}]+)/gi;
 const COLOR_PROPS = /(?:^|[;{\s])(color|background(?:-color)?|border(?:-[a-z]+)?(?:-color)?|outline(?:-color)?|fill|stroke|box-shadow|text-shadow)\s*:\s*([^;}]+)/gi;
 
 const errors = [];
@@ -106,6 +109,17 @@ for (const file of files) {
     };
     checkPx(SPACING, "spacing", spaceByPx, "--space-*");
     checkPx(RADIUS, "radius", radiusByPx, "--radius-*");
+  }
+
+  // typography: solo estilos de texto del sistema
+  if (isCss) {
+    for (const m of text.matchAll(TYPO)) {
+      const prop = m[1].toLowerCase(), v = m[2].trim();
+      const isVar = /^var\(--[a-z0-9-]+\)$/i.test(v);
+      const ok = prop === "font" ? (/^var\(--text-[a-z0-9-]+\)$/i.test(v) || v === "inherit")
+        : v === "inherit" || v === "normal" || (prop === "letter-spacing" && v === "0") || isVar;
+      if (!ok) report(m.index + m[0].indexOf(m[2]), "typography", `${prop}: ${v} literal — usa font: var(--text-<estilo>) (y letter-spacing: var(--text-<estilo>-tracking>)`);
+    }
   }
 
   // token: toda var(--x) debe existir en dist/tokens.css o declararse en este mismo archivo

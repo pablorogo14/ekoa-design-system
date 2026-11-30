@@ -34,12 +34,12 @@
   };
   var TYPE_GROUPS = [
     ['Títulos (Archivo)', ['display', 'large-title', 'title-1', 'title-2', 'title-3']],
-    ['Texto (SF Pro)', ['headline', 'body', 'callout', 'subheadline', 'subheadline-strong', 'footnote', 'caption-1', 'caption-2', 'eyebrow', 'badge']]
+    ['Texto (SF Pro)', ['headline', 'body', 'callout', 'subheadline', 'subheadline-strong', 'footnote', 'footnote-strong', 'caption-1', 'caption-2', 'eyebrow', 'badge']]
   ];
   var SAMPLES = {
     display: 'Viaja con calma', 'large-title': 'Tus viajes', 'title-1': 'Fin de semana en Cazorla', 'title-2': 'Día 1 · sábado', 'title-3': 'Editar itinerario',
     headline: 'Cooperativa Oliva Verde', body: 'Ruta corta y accesible con vistas al Parque Natural.', callout: 'Aceite ecológico con cata guiada',
-    subheadline: 'Sierra de Cazorla · 2 h', 'subheadline-strong': 'Guardar', footnote: 'Km 0 · Comercio justo', 'caption-1': 'Actualizado hoy',
+    subheadline: 'Sierra de Cazorla · 2 h', 'subheadline-strong': 'Guardar', footnote: 'Km 0 · Comercio justo', 'footnote-strong': 'Itinerario', 'caption-1': 'Actualizado hoy',
     'caption-2': 'Explorar', eyebrow: 'Cerca de ti', badge: 'Naturaleza'
   };
   var WEIGHTS = { 800: 'Heavy', 700: 'Bold', 600: 'Semibold', 500: 'Medium', 400: 'Regular' };

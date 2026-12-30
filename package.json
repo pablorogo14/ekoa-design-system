@@ -1,6 +1,6 @@
 {
   "name": "ekoa-design-system",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "description": "Design system de EKOA, app de iPhone de viajes sostenibles. Tokens en formato DTCG 2025.10 y componentes React.",
   "private": true,
   "type": "module",

@@ -95,3 +95,17 @@ td.name { font-family: var(--mono); font-size: 12px; white-space: nowrap; width:
   .comp td:first-child { width: auto; }
   .cover { aspect-ratio: 3 / 1; }
 }
+
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; list-style: none; margin: 0 0 8px; padding: 0; counter-reset: none; }
+.flow li { position: relative; margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); display: flex; flex-direction: column; gap: 4px; }
+.flow li:not(:last-child)::after { content: "→"; position: absolute; right: -22px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 16px; }
+.flow b { font-weight: 600; }
+.flow .flow-role { color: var(--muted); font-size: 12px; }
+.flow p { margin: 4px 0 8px; font-size: 13px; line-height: 18px; }
+.flow em { margin-top: auto; font-style: normal; font-size: 12px; font-weight: 600; }
+.flow-note { max-width: 720px; margin: 8px 0 24px; }
+.prose h2.flow-h { margin-top: 0; }
+@media (max-width: 760px) {
+  .flow { grid-template-columns: 1fr; gap: 24px; }
+  .flow li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -22px; transform: translateX(-50%); }
+}

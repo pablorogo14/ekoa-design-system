@@ -17,7 +17,7 @@
 // encima (sola en su línea). El motivo es obligatorio y todas las excepciones se listan al final.
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { dirname, join, relative } from "node:path";
+import { dirname, isAbsolute, join, relative } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -51,7 +51,7 @@ const errors = [];
 const allowed = [];
 
 for (const file of files) {
-  const abs = file.startsWith("/") ? file : join(root, file);
+  const abs = isAbsolute(file) ? file : join(root, file);
   const rel = relative(root, abs);
   const raw = readFileSync(abs, "utf8");
   const lines = raw.split("\n");

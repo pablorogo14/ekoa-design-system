@@ -12,7 +12,7 @@ Mapa del design system. Aquí solo hay dónde está cada cosa y qué no se hace;
 | Cuándo usar (y cuándo no) cada componente | `docs/componentes/<Nombre>.md` (se muestra en cada página de Storybook) |
 | Accesibilidad: contrastes, roles y limitaciones conocidas | `docs/accesibilidad.md` |
 | Pantallas tipo (ajustes, formulario, confirmación, filtros) | `stories/Patrones.stories.jsx` |
-| Ver el sistema renderizado | `index.html` (hay que servirlo por HTTP) |
+| Ver el sistema renderizado | Storybook (`npm run storybook`); `index.html` queda como página provisional hasta publicarlo |
 
 Antes de crear algo nuevo, busca en `docs/components.md`: si existe, se reutiliza.
 
@@ -44,7 +44,7 @@ Si las incumples, el build falla; no hay avisos.
 
 - **Figma** es el origen: variables, estilos y componentes se crean y cambian ahí primero.
 - **GitHub** guarda cada versión del sistema (tokens, componentes y documentación) con ramas, PR y releases.
-- **Storybook** será el único escaparate (tokens, guía y componentes). Está pendiente de montar; mientras tanto se usa `index.html`.
+- **Storybook** es el único escaparate (tokens, guía, accesibilidad, componentes y patrones). Se lee de este repositorio; hasta publicarlo en Pages, `index.html` sigue como página provisional.
 
 ## Cómo se cambia el sistema
 

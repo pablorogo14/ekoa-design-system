@@ -1,7 +1,9 @@
+import { uso } from './docs/uso.js';
 import { TextField } from './ekoa.js';
 import { Column } from './frame.jsx';
 
 export default {
+  parameters: { docs: { description: { component: uso('TextField') } } },
   title: 'Componentes/TextField',
   component: TextField,
   decorators: [Column],

@@ -1,6 +1,8 @@
+import { uso } from './docs/uso.js';
 import { Chip } from './ekoa.js';
 
 export default {
+  parameters: { docs: { description: { component: uso('Chip') } } },
   title: 'Componentes/Chip',
   component: Chip,
   argTypes: {

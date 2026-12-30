@@ -1,7 +1,9 @@
+import { uso } from './docs/uso.js';
 import { GroupedList, ListRow, Switch } from './ekoa.js';
 import { Column } from './frame.jsx';
 
 export default {
+  parameters: { docs: { description: { component: uso('ListRow') } } },
   title: 'Componentes/ListRow',
   component: ListRow,
   decorators: [Column],

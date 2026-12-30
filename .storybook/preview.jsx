@@ -48,7 +48,7 @@ export const parameters = {
   controls: { expanded: true },
   options: {
     storySort: {
-      order: ['Introducción', 'Fundamentos', ['Color', 'Tipografía', 'Espaciado', 'Radios', 'Sombras', 'Layout'], 'Componentes'],
+      order: ['Introducción', ['Resumen', 'Guía de uso', 'Accesibilidad'], 'Fundamentos', ['Color', 'Tipografía', 'Espaciado', 'Radios', 'Sombras', 'Layout'], 'Componentes', 'Patrones'],
     },
   },
   a11y: { test: 'todo' },

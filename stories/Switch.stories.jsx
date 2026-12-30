@@ -1,6 +1,8 @@
+import { uso } from './docs/uso.js';
 import { Switch } from './ekoa.js';
 
 export default {
+  parameters: { docs: { description: { component: uso('Switch') } } },
   title: 'Componentes/Switch',
   component: Switch,
   argTypes: {

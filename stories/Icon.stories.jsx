@@ -1,6 +1,8 @@
+import { uso } from './docs/uso.js';
 import { Icon } from './ekoa.js';
 
 export default {
+  parameters: { docs: { description: { component: uso('Icon') } } },
   title: 'Componentes/Icon',
   component: Icon,
   argTypes: {

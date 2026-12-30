@@ -1,3 +1,4 @@
+import { uso } from './docs/uso.js';
 import { useState } from 'react';
 import { TabBar } from './ekoa.js';
 import { Screen } from './frame.jsx';
@@ -11,7 +12,7 @@ const items = [
 export default {
   title: 'Componentes/TabBar',
   component: TabBar,
-  parameters: { layout: 'padded' },
+  parameters: { layout: 'padded', docs: { description: { component: uso('TabBar') } } },
   args: { items, value: 'discover' },
   render: (args) => {
     const [value, setValue] = useState(args.value);

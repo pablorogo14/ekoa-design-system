@@ -1,6 +1,8 @@
+import { uso } from './docs/uso.js';
 import { Badge } from './ekoa.js';
 
 export default {
+  parameters: { docs: { description: { component: uso('Badge') } } },
   title: 'Componentes/Badge',
   component: Badge,
   argTypes: {

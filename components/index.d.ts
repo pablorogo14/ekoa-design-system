@@ -55,6 +55,8 @@ export function NavigationBar(props: {
   title: string;
   large?: boolean;
   back?: string | boolean;
+  /** Accessible name of the back button when `back` is `true` (default "Volver"). */
+  backLabel?: string;
   onBack?: () => void;
   trailing?: React.ReactNode;
   className?: string;

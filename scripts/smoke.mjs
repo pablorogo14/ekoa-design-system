@@ -41,4 +41,9 @@ for (const [name, el] of Object.entries(cases)) {
   const html = renderToStaticMarkup(el);
   if (!html || !html.includes("ek-")) { console.error(`✗ ${name} no renderiza clases ek-*`); process.exit(1); }
 }
+const mustNot = (html, re, msg) => { if (re.test(html)) { console.error("✗ " + msg); process.exit(1); } };
+const must = (html, re, msg) => { if (!re.test(html)) { console.error("✗ " + msg); process.exit(1); } };
+mustNot(renderToStaticMarkup(cases.GroupedList), /role="listitem"/, "ListRow pulsable no debe llevar role=listitem");
+must(renderToStaticMarkup(h(E.NavigationBar, { title: "T", back: true })), /aria-label="Volver"/, "NavigationBar back=true necesita nombre accesible");
+must(renderToStaticMarkup(cases.Sheet), /role="dialog"[^>]*aria-modal="true"|aria-modal="true"[^>]*role="dialog"/, "Sheet debe ser diálogo modal");
 console.log(`✓ ${Object.keys(cases).length} componentes renderizan sin errores`);

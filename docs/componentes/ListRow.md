@@ -12,4 +12,4 @@
 
 ## Accesibilidad
 - Con `onClick` es un `<button>`, con alto mínimo de 56 pt.
-- Ver «Limitaciones conocidas» en la página de Accesibilidad.
+- Con `onClick` el título y el subtítulo forman el nombre del botón.

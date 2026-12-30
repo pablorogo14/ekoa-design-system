@@ -56,15 +56,18 @@ Después de tocar un `.tokens.json`, ejecuta `npm run build` y sube también `di
 
 El escaparate del sistema es **Storybook** (`npm run storybook`): tokens, guía y los 12 componentes con controles y comprobación de accesibilidad. Las historias están en `stories/` y leen `dist/tokens.css` y `components/bundle.js` sin modificarlos.
 
-La página estática anterior (`index.html`) sigue disponible mientras Storybook no esté publicado:
+Además hay una página estática (`index.html`). Las dos están publicadas en GitHub Pages:
 
-`index.html` lee los tokens con `fetch`, así que necesita un servidor:
+- Página estática: https://pablorogo14.github.io/ekoa-design-system/
+- Storybook: https://pablorogo14.github.io/ekoa-design-system/storybook/
+
+Para ver la página estática en local hace falta un servidor, porque lee los tokens con `fetch`:
 
 ```bash
 npx serve .
 ```
 
-Para publicarlo, activa GitHub Pages desde la rama principal y la carpeta raíz. También sirve Netlify apuntando a la raíz, sin comando de build.
+`.github/workflows/storybook-pages.yml` publica las dos con cada push a `main`. Requiere Settings → Pages → Source: «GitHub Actions».
 
 ## Uso
 

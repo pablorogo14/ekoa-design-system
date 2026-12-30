@@ -1,7 +1,10 @@
-# Publica Storybook en GitHub Pages.
-# Requisito: Settings → Pages → Source: "GitHub Actions". Hasta entonces solo se lanza a mano.
+# Publica en GitHub Pages la página estática (/) y Storybook (/storybook/).
+# Se lanza con cada push a main y también a mano.
+# Requisito: Settings → Pages → Source: "GitHub Actions".
 name: storybook-pages
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,8 +27,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build-storybook
+      - name: Junta la página estática y Storybook
+        run: |
+          mkdir _site
+          cp -r index.html site dist tokens components docs previews _site/
+          cp -r storybook-static _site/storybook
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: storybook-static
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

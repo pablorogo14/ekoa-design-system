@@ -12,7 +12,7 @@ Mapa del design system. Aquí solo hay dónde está cada cosa y qué no se hace;
 | Cuándo usar (y cuándo no) cada componente | `docs/componentes/<Nombre>.md` (se muestra en cada página de Storybook) |
 | Accesibilidad: contrastes, roles y limitaciones conocidas | `docs/accesibilidad.md` |
 | Pantallas tipo (ajustes, formulario, confirmación, filtros) | `stories/Patrones.stories.jsx` |
-| Ver el sistema renderizado | Storybook (`npm run storybook`); `index.html` queda como página provisional hasta publicarlo |
+| Ver el sistema renderizado | [Storybook](https://pablorogo14.github.io/ekoa-design-system/storybook/) (en local, `npm run storybook`); la página estática `index.html` se publica en la [dirección principal](https://pablorogo14.github.io/ekoa-design-system/) |
 
 Antes de crear algo nuevo, busca en `docs/components.md`: si existe, se reutiliza.
 
@@ -45,7 +45,7 @@ Si las incumples, el build falla; no hay avisos.
 
 - **Figma** es el origen: variables, estilos y componentes se crean y cambian ahí primero.
 - **GitHub** guarda cada versión del sistema (tokens, componentes y documentación) con ramas, PR y releases.
-- **Storybook** es el único escaparate (tokens, guía, accesibilidad, componentes y patrones). Se lee de este repositorio; hasta publicarlo en Pages, `index.html` sigue como página provisional.
+- **Storybook** es el escaparate principal (tokens, guía, accesibilidad, componentes y patrones). Se lee de este repositorio y se publica en Pages con cada push a `main`, junto a la página estática `index.html`.
 
 ## Cómo se cambia el sistema
 

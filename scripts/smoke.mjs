@@ -46,4 +46,6 @@ const must = (html, re, msg) => { if (!re.test(html)) { console.error("✗ " + m
 mustNot(renderToStaticMarkup(cases.GroupedList), /role="listitem"/, "ListRow pulsable no debe llevar role=listitem");
 must(renderToStaticMarkup(h(E.NavigationBar, { title: "T", back: true })), /aria-label="Volver"/, "NavigationBar back=true necesita nombre accesible");
 must(renderToStaticMarkup(cases.Sheet), /role="dialog"[^>]*aria-modal="true"|aria-modal="true"[^>]*role="dialog"/, "Sheet debe ser diálogo modal");
+const tokensCss = readFileSync(join(root, "dist", "tokens.css"), "utf8");
+if (/^\s*--text-[a-z0-9-]+:\s*[^;]*\d+px/m.test(tokensCss)) { console.error("✗ los estilos de texto deben ir en rem, no en px"); process.exit(1); }
 console.log(`✓ ${Object.keys(cases).length} componentes renderizan sin errores`);

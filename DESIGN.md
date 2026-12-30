@@ -34,6 +34,7 @@ Si las incumples, el build falla; no hay avisos.
 - Categorías solo Naturaleza, Gastronomía y Comunidad local.
 - Archivo solo de Title 3 hacia arriba; de Headline hacia abajo, SF Pro.
 - Todo control pulsable mide al menos `tap-min` (44 pt).
+- Los estilos de texto van en rem (1 rem = 16 px): en Figma siguen siendo los mismos px, y en código escalan con el tamaño de letra del usuario. Las alturas de barra son mínimas, no fijas.
 - No uses `ink-faint` para texto ni iconos que informen.
 - No reutilices `moss` ni `clay` para parques o agua: hay tokens de mapa.
 - El estado nunca se comunica solo con color.

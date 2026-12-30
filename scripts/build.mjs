@@ -61,10 +61,12 @@ for (const [k, t] of entries(core.space)) out(`  --space-${k}: ${dim(t.$value)};
 for (const [k, t] of entries(core.radius)) out(`  --radius-${k}: ${dim(t.$value)};${comment(t)}`);
 for (const [k, t] of entries(core.layout)) out(`  --${k}: ${dim(t.$value)};${comment(t)}`);
 for (const [k, t] of entries(core.font.family)) out(`  --font-${k}: ${family(t.$value)};`);
+// Texto en rem (1 rem = 16 px): sigue el tamaño de letra del usuario. Con el tamaño por defecto equivale a los px de Figma.
+const rem = (px) => `${+(px / 16).toFixed(4)}rem`;
 for (const [k, t] of entries(core.text)) {
   const v = t.$value, fam = v.fontFamily.slice(1, -1).split(".").pop();
   const lh = Math.round(v.fontSize.value * v.lineHeight);
-  out(`  --text-${k}: ${v.fontWeight} ${dim(v.fontSize)}/${lh}px var(--font-${fam});${comment(t)}`);
+  out(`  --text-${k}: ${v.fontWeight} ${rem(v.fontSize.value)}/${rem(lh)} var(--font-${fam});${comment(t)}`);
   const em = t.$extensions?.["com.ekoa"]?.letterSpacingEm;
   if (em) out(`  --text-${k}-tracking: ${em}em; /* Espaciado de letras de ${k}; va aparte porque el atajo font no lo incluye. */`);
 }
@@ -75,8 +77,8 @@ for (const [k, t] of entries(core.text)) {
   const ext = t.$extensions?.["com.ekoa"] ?? {};
   out(`.${k} {`);
   out(`  font-family: var(--font-${fam});`);
-  out(`  font-size: ${dim(v.fontSize)};`);
-  out(`  line-height: ${Math.round(v.fontSize.value * v.lineHeight)}px;`);
+  out(`  font-size: ${rem(v.fontSize.value)};`);
+  out(`  line-height: ${rem(Math.round(v.fontSize.value * v.lineHeight))};`);
   out(`  font-weight: ${v.fontWeight};`);
   out(`  letter-spacing: ${ext.letterSpacingEm ? ext.letterSpacingEm + "em" : "0"};`);
   if (ext.textTransform) out(`  text-transform: ${ext.textTransform};`);

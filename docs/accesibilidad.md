@@ -48,22 +48,23 @@ Todos los pares cumplen. Un único caso **no cumple y no se usa hoy**: `status-d
 | `SegmentedControl` | Grupo de botones | `aria-pressed` en cada opción; `aria-label` en el grupo (opcional, pásalo) |
 | `Switch` | `role="switch"`: Enter y Espacio | `aria-checked`; `aria-label` obligatorio fuera de una fila |
 | `TextField` | `<input>` nativo | Etiqueta enlazada; `aria-describedby`; `aria-invalid` con error |
-| `GroupedList` | `role="list"` | Cabecera como `<h2>` |
-| `ListRow` | `<button>` si hay `onClick` | Ver limitación 1 |
-| `NavigationBar` | `<header>`; título grande como `<h1>` | Ver limitación 2 |
+| `GroupedList` | Contenedor sin rol; las filas pulsables son botones | Cabecera como `<h2>` |
+| `ListRow` | `<button>` si hay `onClick` | Título y subtítulo forman el nombre |
+| `NavigationBar` | `<header>`; título grande como `<h1>` | Volver: el texto de `back` o «Volver» (`backLabel`) |
 | `TabBar` | `<nav>` con botones | `aria-current="page"` en la activa |
-| `Sheet` | `role="dialog"`, `aria-modal` | Nombre = `title`. Ver limitación 3 |
+| `Sheet` | `role="dialog"`, `aria-modal`; el foco entra, queda atrapado y vuelve; Escape cierra | Nombre = `title` |
 
 El foco se ve con un anillo de 2 pt (`outline` de `ink`) en teclado y Switch Control. Con `prefers-reduced-motion` se quitan las transiciones.
 
 ## Limitaciones conocidas
 
-Salen de leer el código; están por corregir:
+1. **Los tamaños de texto son px fijos.** El texto no sigue el tamaño de letra del sistema (Dynamic Type) y no se ha probado con tamaños grandes.
 
-1. **`ListRow` pulsable pierde su rol de botón.** Es un `<button>` con `role="listitem"`, y el rol explícito sustituye al de botón: un lector de pantalla puede no anunciarla como pulsable. Hay que dejar el rol en un contenedor, no en el botón.
-2. **`NavigationBar` con `back={true}` no tiene nombre accesible.** El botón solo contiene el chevron decorativo. Con `back="Viajes"` sí tiene nombre; mientras tanto, pasa siempre un texto.
-3. **`Sheet` no gestiona el foco.** No mueve el foco al abrirse, no lo atrapa dentro, no lo devuelve al cerrar y no se cierra con Escape. Solo se cierra con el botón o tocando el velo.
-4. **Los tamaños de texto son px fijos.** El texto no sigue el tamaño de letra del sistema (Dynamic Type) y no se ha probado con tamaños grandes.
+## Corregido
+
+- `ListRow` pulsable ya es un botón sin rol de lista encima (antes `role="listitem"` anulaba el de botón); `GroupedList` ya no declara `role="list"`.
+- `NavigationBar` con `back={true}` tiene nombre accesible («Volver», configurable con `backLabel`).
+- `Sheet` mueve el foco al abrirse, lo atrapa dentro, lo devuelve al cerrar y se cierra con Escape.
 
 ## Qué no está comprobado
 

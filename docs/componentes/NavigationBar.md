@@ -10,4 +10,4 @@
 
 ## Accesibilidad
 - Es un `<header>`; con `large` el título es un `<h1>`.
-- Ver «Limitaciones conocidas» en la página de Accesibilidad.
+- Con `back={true}` el botón se llama «Volver» (cámbialo con `backLabel`); con texto, el nombre es ese texto.

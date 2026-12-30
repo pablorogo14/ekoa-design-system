@@ -11,4 +11,4 @@
 
 ## Accesibilidad
 - `role="dialog"` con `aria-modal` y nombre tomado de `title`.
-- Ver «Limitaciones conocidas» en la página de Accesibilidad: no gestiona el foco ni cierra con Escape.
+- Al abrirse mueve el foco a la hoja, lo mantiene dentro, lo devuelve al elemento anterior al cerrar y se cierra con Escape.

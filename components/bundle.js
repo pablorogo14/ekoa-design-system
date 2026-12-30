@@ -147,7 +147,7 @@
   function GroupedList(p) {
     return h('section', { className: cx('ek-group-wrap', p.className) },
       p.header ? h('h2', { className: 'ek-group-header' }, p.header) : null,
-      h('div', { className: 'ek-group', role: 'list' }, p.children),
+      h('div', { className: 'ek-group' }, p.children),
       p.footer ? h('p', { className: 'ek-group-footer' }, p.footer) : null
     );
   }
@@ -159,8 +159,7 @@
     var lead = null;
     if (p.icon) lead = h('span', { className: 'ek-row-lead' }, typeof p.icon === 'string' ? h(Icon, { name: p.icon, size: 20 }) : p.icon);
     var props = {
-      className: cx('ek-row', lead && 'ek-row-has-lead', p.className),
-      role: 'listitem'
+      className: cx('ek-row', lead && 'ek-row-has-lead', p.className)
     };
     if (clickable) { props.type = 'button'; props.onClick = p.onClick; }
     return h(Tag, props,
@@ -178,7 +177,7 @@
   function NavigationBar(p) {
     var back = null;
     if (p.back) {
-      back = h('button', { type: 'button', className: 'ek-nav-back', onClick: p.onBack },
+      back = h('button', { type: 'button', className: 'ek-nav-back', onClick: p.onBack, 'aria-label': typeof p.back === 'string' ? undefined : (p.backLabel || 'Volver') },
         h(Icon, { name: 'chevronLeft', size: 20 }),
         typeof p.back === 'string' ? h('span', null, p.back) : null
       );
@@ -212,8 +211,24 @@
 
   /* ---------- Sheet ---------- */
   function Sheet(p) {
+    var ref = React.useRef(null);
+    var onClose = p.onClose;
+    React.useEffect(function () {
+      var prev = document.activeElement;
+      if (ref.current) ref.current.focus();
+      return function () { if (prev && prev.focus) prev.focus(); };
+    }, []);
+    function onKeyDown(e) {
+      if (e.key === 'Escape') { e.stopPropagation(); if (onClose) onClose(); return; }
+      if (e.key !== 'Tab' || !ref.current) return;
+      var f = ref.current.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!f.length) { e.preventDefault(); return; }
+      var first = f[0], last = f[f.length - 1], cur = document.activeElement;
+      if (e.shiftKey && (cur === first || cur === ref.current)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && cur === last) { e.preventDefault(); first.focus(); }
+    }
     return h('div', { className: cx('ek-scrim', p.className), onClick: p.onClose },
-      h('div', { className: 'ek-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': p.title, onClick: function (e) { e.stopPropagation(); } },
+      h('div', { ref: ref, tabIndex: -1, onKeyDown: onKeyDown, className: 'ek-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': p.title, onClick: function (e) { e.stopPropagation(); } },
         h('div', { className: 'ek-grabber', 'aria-hidden': 'true' }),
         h('div', { className: 'ek-sheet-head' },
           h('h2', { className: 'ek-sheet-title' }, p.title),

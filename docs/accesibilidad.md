@@ -58,7 +58,7 @@ El foco se ve con un anillo de 2 pt (`outline` de `ink`) en teclado y Switch Con
 
 ## Limitaciones conocidas
 
-1. **Los tamaños de texto son px fijos.** El texto no sigue el tamaño de letra del sistema (Dynamic Type) y no se ha probado con tamaños grandes.
+1. **Texto en rem, sin probar en dispositivo.** Los estilos de texto (`--text-*`) van en rem y siguen el tamaño de letra del navegador o de la app (1 rem = 16 px por defecto, igual que en Figma). Se ha probado con la letra al 200 % en Storybook, pero no con Dynamic Type en un iPhone. Las alturas de barra son mínimas y crecen con el texto; los iconos, el Switch y los radios siguen en px.
 
 ## Corregido
 

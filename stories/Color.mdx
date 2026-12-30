@@ -1,0 +1,18 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ColorTokens } from './docs/tokens.jsx';
+
+<Meta title="Fundamentos/Color" />
+
+# Color
+
+Cada token semántico se muestra en claro y en oscuro. Los componentes usan siempre estos tokens, nunca valores sueltos.
+
+<ColorTokens />
+
+## Paleta primitiva
+
+Los temas apuntan a estos tonos; los componentes no los usan directamente.
+
+import { PaletteTokens } from './docs/tokens.jsx';
+
+<PaletteTokens />

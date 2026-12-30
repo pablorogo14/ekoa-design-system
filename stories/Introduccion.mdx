@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introducción/Resumen" />
+
+# EKOA · Design system
+
+Sistema de diseño de EKOA, una app de turismo sostenible para iPhone.
+
+**Figma (se diseña) → GitHub (versiona) → Storybook (muestra).**
+
+- **Figma** es el origen del sistema: ahí nace cada cambio.
+- **GitHub** guarda cada versión ([repositorio](https://github.com/pablorogo14/ekoa-design-system)).
+- **Storybook** es este escaparate: tokens, guía y componentes salen del repositorio.
+
+## Qué hay aquí
+
+- **Fundamentos:** color, tipografía, espaciado, radios, sombras y layout. Cada token cambia con el tema (barra superior, icono de círculo).
+- **Componentes:** 12 componentes con controles para probar sus propiedades y una comprobación de accesibilidad en cada historia.
+- **Guía:** las reglas de uso del sistema.
+
+## Cómo se usa
+
+Los estilos se cargan con `dist/tokens.css` y `components/bundle.css`; los componentes vienen en `components/bundle.js` (necesita `window.React`).
+El tema oscuro se activa con `data-theme="dark"` en `<html>` o en un contenedor.

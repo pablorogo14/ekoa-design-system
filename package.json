@@ -10,10 +10,17 @@
     "lint": "node scripts/lint.mjs",
     "lint:test": "node scripts/lint.test.mjs",
     "test": "node scripts/smoke.mjs",
-    "check": "npm run validate && npm run build && npm run lint && npm run lint:test && npm test"
+    "check": "npm run validate && npm run build && npm run lint && npm run lint:test && npm test",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static"
   },
   "devDependencies": {
+    "@storybook/addon-a11y": "^11.1.2",
+    "@storybook/addon-docs": "^11.1.2",
+    "@storybook/react-vite": "^11.1.2",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "storybook": "^11.1.2",
+    "vite": "^8.4.6"
   }
 }

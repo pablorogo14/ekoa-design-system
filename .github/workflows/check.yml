@@ -15,3 +15,5 @@ jobs:
       - run: npm run check
       - name: dist/ está al día con los tokens
         run: git diff --exit-code dist/
+      - name: Storybook compila
+        run: npm run build-storybook

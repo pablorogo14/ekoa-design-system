@@ -46,11 +46,17 @@ npm run build      # regenera dist/tokens.css
 npm run lint       # rechaza colores y px sueltos en components/ (ver DESIGN.md)
 npm test           # renderiza los 12 componentes
 npm run check      # todo lo anterior
+npm run storybook  # abre Storybook en local (puerto 6006)
+npm run build-storybook  # genera storybook-static/
 ```
 
 Después de tocar un `.tokens.json`, ejecuta `npm run build` y sube también `dist/`. El flujo de CI (`.github/workflows/check.yml`) falla si `dist/` no está al día.
 
 ## Verlo en el navegador
+
+El escaparate del sistema es **Storybook** (`npm run storybook`): tokens, guía y los 12 componentes con controles y comprobación de accesibilidad. Las historias están en `stories/` y leen `dist/tokens.css` y `components/bundle.js` sin modificarlos.
+
+La página estática anterior (`index.html`) sigue disponible mientras Storybook no esté publicado:
 
 `index.html` lee los tokens con `fetch`, así que necesita un servidor:
 

@@ -9,6 +9,9 @@ Mapa del design system. Aquí solo hay dónde está cada cosa y qué no se hace;
 | Colores (primitivos y semánticos), espaciado, radios, sombras, tipografía | `tokens/*.tokens.json` (fuente) y `dist/tokens.css` (generado, lo que usa el código) |
 | Un componente que ya exista | `docs/components.md` (nombre, para qué sirve, props) y `components/index.d.ts` |
 | Criterio de contenido, color, tipografía, navegación y toque | `docs/guidelines.md` |
+| Cuándo usar (y cuándo no) cada componente | `docs/componentes/<Nombre>.md` (se muestra en cada página de Storybook) |
+| Accesibilidad: contrastes, roles y limitaciones conocidas | `docs/accesibilidad.md` |
+| Pantallas tipo (ajustes, formulario, confirmación, filtros) | `stories/Patrones.stories.jsx` |
 | Ver el sistema renderizado | `index.html` (hay que servirlo por HTTP) |
 
 Antes de crear algo nuevo, busca en `docs/components.md`: si existe, se reutiliza.

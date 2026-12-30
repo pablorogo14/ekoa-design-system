@@ -6,11 +6,24 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 Sistema de diseño de EKOA, una app de turismo sostenible para iPhone.
 
-**Figma (se diseña) → GitHub (versiona) → Storybook (muestra).**
+## Cómo se mantiene el sistema
 
-- **Figma** es el origen del sistema: ahí nace cada cambio.
-- **GitHub** guarda cada versión ([repositorio](https://github.com/pablorogo14/ekoa-design-system)).
-- **Storybook** es este escaparate: tokens, guía y componentes salen del repositorio.
+<ol aria-label="Flujo de trabajo del design system" style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))',gap:16,listStyle:'none',margin:'16px 0 8px',padding:0}}>
+  {[
+    ['1 · Figma','Se diseña','Aquí nace y cambia todo: variables, estilos y componentes. Figma manda siempre.','Se hace a mano'],
+    ['2 · GitHub','Se versiona','Cada cambio de Figma se registra con un PR, para que los devs tengan la versión actual y su historial.','Con un PR, a petición'],
+    ['3 · Storybook','Se muestra','Esta documentación se publica sola desde GitHub, para que cualquiera vea el estado del sistema.','Automático con cada cambio'],
+  ].map(([t,r,d,w]) => (
+    <li key={t} style={{border:'1px solid rgba(128,128,128,.35)',borderRadius:12,padding:'14px 16px',display:'flex',flexDirection:'column',gap:4}}>
+      <b>{t}</b>
+      <span style={{opacity:.7,fontSize:12}}>{r}</span>
+      <p style={{margin:'4px 0 8px',fontSize:13,lineHeight:'18px'}}>{d}</p>
+      <em style={{marginTop:'auto',fontStyle:'normal',fontSize:12,fontWeight:600}}>{w}</em>
+    </li>
+  ))}
+</ol>
+
+Figma no avisa a GitHub por sí solo: el paso 1 → 2 se hace cuando alguien lo pide. Del 2 → 3 no hay que hacer nada. El código está en el [repositorio](https://github.com/pablorogo14/ekoa-design-system).
 
 ## Qué hay aquí
 

@@ -106,10 +106,21 @@
   /* ---------- secciones ---------- */
   var R = {};
 
+  var FLOW = [
+    ['1 · Figma', 'Se diseña', 'Aquí nace y cambia todo: variables, estilos y componentes. Figma manda siempre.', 'Se hace a mano'],
+    ['2 · GitHub', 'Se versiona', 'Cada cambio de Figma se registra con un PR, para que los devs tengan la versión actual y su historial.', 'Con un PR, a petición'],
+    ['3 · Storybook', 'Se muestra', 'Esta documentación se publica sola desde GitHub, para que cualquiera vea el estado del sistema.', 'Automático con cada cambio']
+  ];
+  var flowHtml = function () {
+    return '<h2 class="flow-h">Cómo se mantiene el sistema</h2><ol class="flow" aria-label="Flujo de trabajo del design system">' +
+      FLOW.map(function (f) { return '<li><b>' + f[0] + '</b><span class="flow-role">' + f[1] + '</span><p>' + f[2] + '</p><em>' + f[3] + '</em></li>'; }).join('') +
+      '</ol><p class="note flow-note">Figma no avisa a GitHub por sí solo: el paso 1 → 2 se hace cuando alguien lo pide. Del 2 → 3 no hay que hacer nada.</p>';
+  };
+
   R.overview = function () {
     view.innerHTML = '<h1 class="sr" style="position:absolute;left:-9999px">EKOA</h1>' +
       '<div class="cover" id="cover"><iframe src="previews/cover.html" title="Portada de EKOA" loading="lazy"></iframe></div>' +
-      '<div class="prose" style="margin-top:24px">' + markdown(T.md) + '</div>';
+      '<div class="prose" style="margin-top:24px">' + flowHtml() + markdown(T.md) + '</div>';
     var box = $('#cover'), fr = $('iframe', box);
     var fit = function () { var s = box.clientWidth / 960; fr.style.transform = 'scale(' + s + ')'; box.style.height = 320 * s + 'px'; };
     fit(); window.onresize = fit;

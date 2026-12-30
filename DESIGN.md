@@ -12,7 +12,7 @@ Mapa del design system. Aquí solo hay dónde está cada cosa y qué no se hace;
 | Cuándo usar (y cuándo no) cada componente | `docs/componentes/<Nombre>.md` (se muestra en cada página de Storybook) |
 | Accesibilidad: contrastes, roles y limitaciones conocidas | `docs/accesibilidad.md` |
 | Pantallas tipo (ajustes, formulario, confirmación, filtros) | `stories/Patrones.stories.jsx` |
-| Ver el sistema renderizado | `index.html` (hay que servirlo por HTTP) |
+| Ver el sistema renderizado | Storybook (`npm run storybook`); `index.html` queda como página provisional hasta publicarlo |
 
 Antes de crear algo nuevo, busca en `docs/components.md`: si existe, se reutiliza.
 
@@ -38,9 +38,18 @@ Si las incumples, el build falla; no hay avisos.
 - No reutilices `moss` ni `clay` para parques o agua: hay tokens de mapa.
 - El estado nunca se comunica solo con color.
 
+## Flujo de trabajo
+
+**Figma (se diseña) → GitHub (versiona) → Storybook (muestra).**
+
+- **Figma** es el origen: variables, estilos y componentes se crean y cambian ahí primero.
+- **GitHub** guarda cada versión del sistema (tokens, componentes y documentación) con ramas, PR y releases.
+- **Storybook** es el único escaparate (tokens, guía, accesibilidad, componentes y patrones). Se lee de este repositorio; hasta publicarlo en Pages, `index.html` sigue como página provisional.
+
 ## Cómo se cambia el sistema
 
-1. Edita el token en `tokens/` (nunca `dist/` a mano).
-2. `npm run check` (valida, regenera `dist/`, lint y smoke test) y sube `dist/` con el cambio.
-3. Cambia por rama y PR; `main` no se toca directo.
-4. El repo manda: Figma se alinea con él, no al revés.
+1. El cambio nace en Figma.
+2. Se refleja en el repo: edita el token en `tokens/` (nunca `dist/` a mano) o el componente en `components/`.
+3. `npm run check` (valida, regenera `dist/`, lint y smoke test) y sube `dist/` con el cambio.
+4. Cambia por rama y PR; `main` no se toca directo.
+5. Figma manda: si Figma y el repo difieren, el repo se alinea con Figma mediante un PR, salvo que se decida lo contrario. La skill `auditoria-ds` detecta las diferencias.

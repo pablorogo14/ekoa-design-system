@@ -1,3 +1,4 @@
+import { uso } from './docs/uso.js';
 import { Sheet, Button } from './ekoa.js';
 import { Screen } from './frame.jsx';
 
@@ -6,7 +7,7 @@ export default {
   component: Sheet,
   parameters: {
     layout: 'padded',
-    docs: { description: { component: 'Su contenedor debe ser `position: relative` y tener la altura de la pantalla.' } },
+    docs: { description: { component: uso('Sheet') } },
   },
   argTypes: { onClose: { action: 'onClose' } },
   args: { title: 'Filtros', closeLabel: 'Cerrar' },

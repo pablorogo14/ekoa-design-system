@@ -1,7 +1,9 @@
+import { uso } from './docs/uso.js';
 import { SegmentedControl } from './ekoa.js';
 import { Column } from './frame.jsx';
 
 export default {
+  parameters: { docs: { description: { component: uso('SegmentedControl') } } },
   title: 'Componentes/SegmentedControl',
   component: SegmentedControl,
   decorators: [Column],

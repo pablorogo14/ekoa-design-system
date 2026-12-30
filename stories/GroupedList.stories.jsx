@@ -1,7 +1,9 @@
+import { uso } from './docs/uso.js';
 import { GroupedList, ListRow } from './ekoa.js';
 import { Column } from './frame.jsx';
 
 export default {
+  parameters: { docs: { description: { component: uso('GroupedList') } } },
   title: 'Componentes/GroupedList',
   component: GroupedList,
   decorators: [Column],

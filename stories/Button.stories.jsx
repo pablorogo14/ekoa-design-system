@@ -1,7 +1,9 @@
+import { uso } from './docs/uso.js';
 import { Button } from './ekoa.js';
 import { Column } from './frame.jsx';
 
 export default {
+  parameters: { docs: { description: { component: uso('Button') } } },
   title: 'Componentes/Button',
   component: Button,
   decorators: [Column],
